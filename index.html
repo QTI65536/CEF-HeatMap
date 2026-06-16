@@ -1,18 +1,45 @@
 
 <style>
-:root{--bg1:var(--color-background-primary);--bg2:var(--color-background-secondary);--txt1:var(--color-text-primary);--txt2:var(--color-text-secondary);--txt3:var(--color-text-tertiary);--bdr:var(--color-border-tertiary);--rmd:var(--border-radius-md);}
-#wrap{padding:.75rem 0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg1:#ffffff;--bg2:#f5f5f4;--txt1:#111110;--txt2:#6b6b69;--txt3:#9b9b99;
+  --bdr1:#aaa9a6;--bdr2:#d4d3cf;--bdr3:#e8e7e3;--rmd:6px;--rlg:12px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg1:#1c1c1a;--bg2:#262624;--txt1:#f0efeb;--txt2:#a8a7a3;--txt3:#6b6b69;
+  --bdr1:#4a4a47;--bdr2:#38382f;--bdr3:#2e2e2b;
+}}
+#wrap{padding:.75rem 0;font-family:system-ui,-apple-system,sans-serif;}
+#leg{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--txt2);margin-bottom:12px;}
 #ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;}
-select{font-size:12px;padding:4px 8px;border:.5px solid var(--color-border-secondary);border-radius:var(--rmd);background:var(--bg1);color:var(--txt2);cursor:pointer;}
-.ql{font-size:11px;padding:3px 9px;border:.5px solid var(--color-border-secondary);border-radius:var(--rmd);background:var(--bg1);color:var(--txt2);cursor:pointer;}
-.ql.on{font-weight:500;}
-.g-on{background:#E1F5EE;color:#0F6E56;border-color:#1D9E75;}
-.b-on{background:#E6F1FB;color:#185FA5;border-color:#378ADD;}
-.o-on{background:#FAECE7;color:#993C1D;border-color:#D85A30;}
-.gy-on{background:#F1EFE8;color:#5F5E5A;border-color:#888780;}
-.al-on{background:var(--bg2);color:var(--txt1);border-color:var(--color-border-primary);}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;}
-.tile{border-radius:var(--border-radius-lg);padding:10px 9px 8px;cursor:pointer;transition:transform .12s,box-shadow .12s;border:.5px solid transparent;position:relative;}
+select{
+  font-size:12px;padding:4px 8px;
+  border:.5px solid var(--bdr1);
+  border-radius:var(--rmd);
+  background:var(--bg1);color:var(--txt2);cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  outline:none;
+}
+select:focus{border-color:var(--bdr1);}
+.ql{
+  font-size:11px;padding:4px 9px;
+  border:.5px solid var(--bdr1);
+  border-radius:var(--rmd);
+  background:var(--bg1);color:var(--txt2);
+  cursor:pointer;line-height:1.4;
+}
+.ql:hover{background:var(--bg2);}
+.ql.al-on{background:var(--bg2);color:var(--txt1);border-color:var(--bdr1);font-weight:500;}
+.ql.g-on{background:#E1F5EE;color:#0F6E56;border-color:#1D9E75;font-weight:500;}
+.ql.b-on{background:#E6F1FB;color:#185FA5;border-color:#378ADD;font-weight:500;}
+.ql.o-on{background:#FAECE7;color:#993C1D;border-color:#D85A30;font-weight:500;}
+.ql.gy-on{background:#F1EFE8;color:#5F5E5A;border-color:#888780;font-weight:500;}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:7px;}
+.tile{
+  border-radius:var(--rlg);padding:10px 9px 8px;
+  cursor:pointer;border:.5px solid transparent;
+  position:relative;transition:transform .12s;
+}
 .tile:hover{transform:translateY(-2px);}
 .tile.green{background:#E1F5EE;border-color:#1D9E75;}
 .tile.blue{background:#E6F1FB;border-color:#378ADD;}
@@ -28,7 +55,7 @@ select{font-size:12px;padding:4px 8px;border:.5px solid var(--color-border-secon
 .tile.blue .z{color:#185FA5;}
 .tile.orange .z{color:#993C1D;}
 .tile.gray .z{color:#5F5E5A;}
-.tile .dp{font-size:10px;margin-bottom:4px;}
+.tile .dp{font-size:10px;margin-bottom:3px;}
 .tile.green .dp{color:#0F6E56;}
 .tile.blue .dp{color:#185FA5;}
 .tile.orange .dp{color:#712B13;}
@@ -38,35 +65,41 @@ select{font-size:12px;padding:4px 8px;border:.5px solid var(--color-border-secon
 .tile.blue .yld{color:#0C447C;}
 .tile.orange .yld{color:#712B13;}
 .tile.gray .yld{color:#444441;}
-.bar-wrap{height:4px;border-radius:2px;margin-top:6px;background:rgba(0,0,0,.08);}
-.tile.blue .bar-wrap,.tile.gray .bar-wrap{background:rgba(0,0,0,.06);}
+.bar-wrap{height:4px;border-radius:2px;margin-top:6px;background:rgba(0,0,0,.09);}
 .bar{height:4px;border-radius:2px;min-width:2px;}
 .tile.green .bar{background:#1D9E75;}
 .tile.blue .bar{background:#378ADD;}
 .tile.orange .bar{background:#D85A30;}
 .tile.gray .bar{background:#888780;}
-.owned{position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;}
-.tile.green .owned{color:#0F6E56;}
-.tile.blue .owned{color:#185FA5;}
-.tile.orange .owned{color:#993C1D;}
-.tile.gray .owned{color:#5F5E5A;}
-#leg{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--txt2);margin-bottom:12px;}
-#det{display:none;background:var(--bg1);border:.5px solid var(--bdr);border-radius:var(--border-radius-lg);padding:14px 16px;margin-top:10px;}
+.owned{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;}
+.tile.green .owned{background:#0F6E56;opacity:.55;}
+.tile.blue .owned{background:#185FA5;opacity:.55;}
+.tile.orange .owned{background:#993C1D;opacity:.55;}
+.tile.gray .owned{background:#5F5E5A;opacity:.55;}
+#det{
+  display:none;
+  background:var(--bg1);
+  border:.5px solid var(--bdr2);
+  border-radius:var(--rlg);
+  padding:14px 16px;margin-top:10px;
+}
 .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px;}
 .dm{background:var(--bg2);border-radius:var(--rmd);padding:7px 9px;}
 .dm .l{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;}
 .dm .v{font-size:13px;font-weight:500;color:var(--txt1);}
+.close-btn{background:none;border:none;cursor:pointer;color:var(--txt2);font-size:18px;padding:0;line-height:1;}
+.disc{margin-top:12px;font-size:10px;color:var(--txt3);line-height:1.5;}
 </style>
 
 <div id="wrap">
-<h2 class="sr-only">CEF universe heatmap — 27 funds as of 06/15/2026, colored by quadrant, sized by Z-score magnitude</h2>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">CEF universe heatmap — 27 funds as of 06/15/2026, colored by quadrant</h2>
 
 <div id="leg">
   <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#E1F5EE;border:.5px solid #1D9E75;display:inline-block"></span><span style="color:#0F6E56;font-weight:500">Green</span> Discount + Z narrowing</span>
   <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#E6F1FB;border:.5px solid #378ADD;display:inline-block"></span><span style="color:#185FA5;font-weight:500">Blue</span> Premium + Z narrowing</span>
   <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#FAECE7;border:.5px solid #D85A30;display:inline-block"></span><span style="color:#993C1D;font-weight:500">Orange</span> Discount + Z widening</span>
   <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#F1EFE8;border:.5px solid #888780;display:inline-block"></span><span style="color:#5F5E5A;font-weight:500">Gray</span> Premium + Z widening</span>
-  <span style="display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#888780;display:inline-block"></span>Portfolio holding</span>
+  <span style="display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#888780;display:inline-block;opacity:.7"></span>Portfolio holding</span>
 </div>
 
 <div id="ctrl">
@@ -88,19 +121,20 @@ select{font-size:12px;padding:4px 8px;border:.5px solid var(--color-border-secon
 </div>
 
 <div id="grid"></div>
+
 <div id="det">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <div>
       <span id="det-tkr" style="font-size:18px;font-weight:500;color:var(--txt1)"></span>
-      <span id="det-q" style="font-size:11px;margin-left:8px;padding:2px 8px;border-radius:var(--rmd)"></span>
+      <span id="det-q" style="font-size:11px;margin-left:8px;padding:2px 8px;border-radius:6px"></span>
       <span id="det-own" style="font-size:11px;margin-left:6px;color:var(--txt3)"></span>
     </div>
-    <button onclick="document.getElementById('det').style.display='none'" style="background:none;border:none;cursor:pointer;color:var(--txt2);font-size:18px;padding:0">✕</button>
+    <button class="close-btn" onclick="document.getElementById('det').style.display='none'">✕</button>
   </div>
   <div class="dg" id="det-grid"></div>
 </div>
 
-<div style="margin-top:12px;font-size:10px;color:var(--txt3);line-height:1.5"><em>For informational purposes only. Not investment advice. Past performance is no guarantee of future results. Always conduct your own due diligence before making investment decisions.</em></div>
+<p class="disc"><em>For informational purposes only. Not investment advice. Past performance is no guarantee of future results. Always conduct your own due diligence before making investment decisions.</em></p>
 </div>
 
 <script>
@@ -142,67 +176,53 @@ function qbg(k){return{green:'#E1F5EE',blue:'#E6F1FB',orange:'#FAECE7',gray:'#F1
 function qtx(k){return{green:'#0F6E56',blue:'#185FA5',orange:'#993C1D',gray:'#5F5E5A'}[k];}
 function qbd(k){return{green:'#1D9E75',blue:'#378ADD',orange:'#D85A30',gray:'#888780'}[k];}
 
-let sortBy='z1y', filterQ='all';
+let sortBy='z1y',filterQ='all';
 
 function getSorted(){
   const tickers=Object.keys(DATA);
-  const filtered=filterQ==='all'?tickers:tickers.filter(t=>{
-    const f=DATA[t]; return qk(f.z1y,f.dp)===filterQ;
-  });
+  const filtered=filterQ==='all'?tickers:tickers.filter(t=>qk(DATA[t].z1y,DATA[t].dp)===filterQ);
   return filtered.sort((a,b)=>{
     const fa=DATA[a],fb=DATA[b];
     if(sortBy==='tkr')return a.localeCompare(b);
-    if(sortBy==='dev')return (fa.dp-fa.avg)-(fb.dp-fb.avg);
-    if(sortBy==='z1y')return fa.z1y-fb.z1y;
-    if(sortBy==='z3m')return fa.z3m-fb.z3m;
-    if(sortBy==='dp')return fa.dp-fb.dp;
+    if(sortBy==='dev')return(fa.dp-fa.avg)-(fb.dp-fb.avg);
     if(sortBy==='yld')return fb.yld-fa.yld;
-    return 0;
+    return fa[sortBy]-fb[sortBy];
   });
 }
 
-function barWidth(t){
+function barW(t){
   const f=DATA[t];
-  const zv=f[sortBy==='tkr'||sortBy==='yld'?'z1y':sortBy==='dev'?'z1y':sortBy];
-  const maxAbs=4;
-  return Math.min(Math.abs(zv)/maxAbs*100,100);
+  const key=sortBy==='tkr'||sortBy==='yld'?'z1y':sortBy==='dev'?'z1y':sortBy;
+  return Math.min(Math.abs(f[key])/4*100,100).toFixed(1);
 }
 
 function render(){
-  const tickers=getSorted();
   const grid=document.getElementById('grid');
-  grid.innerHTML=tickers.map(t=>{
-    const f=DATA[t];
-    const q=qk(f.z1y,f.dp);
-    const dev=(f.dp-f.avg).toFixed(2);
-    const sg=dev>0?'+':'';
-    const isOwned=OWNED.has(t);
-    const bw=barWidth(t);
-    return`<div class="tile ${q}" data-t="${t}" tabindex="0" role="button" aria-label="${t}: Z1Y ${f.z1y}, D/P ${f.dp}%">
-      ${isOwned?'<span class="owned" aria-label="portfolio holding"></span>':''}
+  grid.innerHTML=getSorted().map(t=>{
+    const f=DATA[t],q=qk(f.z1y,f.dp);
+    const dev=f.dp-f.avg,sg=dev>=0?'+':'';
+    return`<div class="tile ${q}" data-t="${t}" tabindex="0" role="button" aria-label="${t} Z1Y ${f.z1y.toFixed(2)} D/P ${f.dp.toFixed(1)}%">
+      ${OWNED.has(t)?'<span class="owned" aria-label="portfolio holding"></span>':''}
       <div class="tkr">${t}</div>
       <div class="z">${f.z1y>=0?'+':''}${f.z1y.toFixed(2)}</div>
-      <div class="dp">D/P ${f.dp.toFixed(1)}% <span style="opacity:.7">(${sg}${dev})</span></div>
+      <div class="dp">D/P ${f.dp.toFixed(1)}% <span style="opacity:.65">(${sg}${dev.toFixed(1)})</span></div>
       <div class="yld">${f.yld.toFixed(2)}% yield</div>
-      <div class="bar-wrap"><div class="bar" style="width:${bw}%"></div></div>
+      <div class="bar-wrap"><div class="bar" style="width:${barW(t)}%"></div></div>
     </div>`;
   }).join('');
-
   grid.querySelectorAll('.tile').forEach(el=>{
     el.onclick=()=>showDetail(el.dataset.t);
-    el.onkeydown=e=>{if(e.key==='Enter')showDetail(el.dataset.t);};
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')showDetail(el.dataset.t);};
   });
 }
 
 function showDetail(t){
-  const f=DATA[t];
-  const q=qk(f.z1y,f.dp);
-  const dev=(f.dp-f.avg);
-  const sg=dev>=0?'+':'';
+  const f=DATA[t],q=qk(f.z1y,f.dp);
+  const dev=f.dp-f.avg,sg=dev>=0?'+':'';
   document.getElementById('det-tkr').textContent=t;
   const qel=document.getElementById('det-q');
   qel.textContent=qLabel(q);
-  qel.style.background=qbg(q);qel.style.color=qtx(q);
+  qel.style.cssText=`font-size:11px;margin-left:8px;padding:2px 8px;border-radius:6px;background:${qbg(q)};color:${qtx(q)}`;
   document.getElementById('det-own').textContent=OWNED.has(t)?'· portfolio holding':'';
   document.getElementById('det-grid').innerHTML=[
     {l:'Price',v:`$${f.px.toFixed(2)}`},
@@ -218,6 +238,7 @@ function showDetail(t){
   const det=document.getElementById('det');
   det.style.display='block';
   det.style.borderColor=qbd(q);
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 document.getElementById('srt').onchange=e=>{sortBy=e.target.value;render();};
@@ -225,11 +246,10 @@ document.getElementById('srt').onchange=e=>{sortBy=e.target.value;render();};
 document.querySelectorAll('.ql').forEach(b=>b.onclick=()=>{
   filterQ=b.dataset.q;
   document.querySelectorAll('.ql').forEach(x=>{
-    x.classList.remove('on','al-on','g-on','b-on','o-on','gy-on');
-    x.classList.add('ql');
+    x.className='ql';
   });
   const cls=filterQ==='all'?'al-on':filterQ==='green'?'g-on':filterQ==='blue'?'b-on':filterQ==='orange'?'o-on':'gy-on';
-  b.classList.add('on',cls);
+  b.className='ql '+cls;
   render();
 });
 
