@@ -1,0 +1,237 @@
+
+<style>
+:root{--bg1:var(--color-background-primary);--bg2:var(--color-background-secondary);--txt1:var(--color-text-primary);--txt2:var(--color-text-secondary);--txt3:var(--color-text-tertiary);--bdr:var(--color-border-tertiary);--rmd:var(--border-radius-md);}
+#wrap{padding:.75rem 0;}
+#ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;}
+select{font-size:12px;padding:4px 8px;border:.5px solid var(--color-border-secondary);border-radius:var(--rmd);background:var(--bg1);color:var(--txt2);cursor:pointer;}
+.ql{font-size:11px;padding:3px 9px;border:.5px solid var(--color-border-secondary);border-radius:var(--rmd);background:var(--bg1);color:var(--txt2);cursor:pointer;}
+.ql.on{font-weight:500;}
+.g-on{background:#E1F5EE;color:#0F6E56;border-color:#1D9E75;}
+.b-on{background:#E6F1FB;color:#185FA5;border-color:#378ADD;}
+.o-on{background:#FAECE7;color:#993C1D;border-color:#D85A30;}
+.gy-on{background:#F1EFE8;color:#5F5E5A;border-color:#888780;}
+.al-on{background:var(--bg2);color:var(--txt1);border-color:var(--color-border-primary);}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px;}
+.tile{border-radius:var(--border-radius-lg);padding:10px 9px 8px;cursor:pointer;transition:transform .12s,box-shadow .12s;border:.5px solid transparent;position:relative;}
+.tile:hover{transform:translateY(-2px);}
+.tile.green{background:#E1F5EE;border-color:#1D9E75;}
+.tile.blue{background:#E6F1FB;border-color:#378ADD;}
+.tile.orange{background:#FAECE7;border-color:#D85A30;}
+.tile.gray{background:#F1EFE8;border-color:#888780;}
+.tile .tkr{font-size:13px;font-weight:500;margin-bottom:3px;}
+.tile.green .tkr{color:#085041;}
+.tile.blue .tkr{color:#0C447C;}
+.tile.orange .tkr{color:#712B13;}
+.tile.gray .tkr{color:#444441;}
+.tile .z{font-size:16px;font-weight:500;margin-bottom:2px;}
+.tile.green .z{color:#0F6E56;}
+.tile.blue .z{color:#185FA5;}
+.tile.orange .z{color:#993C1D;}
+.tile.gray .z{color:#5F5E5A;}
+.tile .dp{font-size:10px;margin-bottom:4px;}
+.tile.green .dp{color:#0F6E56;}
+.tile.blue .dp{color:#185FA5;}
+.tile.orange .dp{color:#712B13;}
+.tile.gray .dp{color:#5F5E5A;}
+.tile .yld{font-size:10px;}
+.tile.green .yld{color:#085041;}
+.tile.blue .yld{color:#0C447C;}
+.tile.orange .yld{color:#712B13;}
+.tile.gray .yld{color:#444441;}
+.bar-wrap{height:4px;border-radius:2px;margin-top:6px;background:rgba(0,0,0,.08);}
+.tile.blue .bar-wrap,.tile.gray .bar-wrap{background:rgba(0,0,0,.06);}
+.bar{height:4px;border-radius:2px;min-width:2px;}
+.tile.green .bar{background:#1D9E75;}
+.tile.blue .bar{background:#378ADD;}
+.tile.orange .bar{background:#D85A30;}
+.tile.gray .bar{background:#888780;}
+.owned{position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;}
+.tile.green .owned{color:#0F6E56;}
+.tile.blue .owned{color:#185FA5;}
+.tile.orange .owned{color:#993C1D;}
+.tile.gray .owned{color:#5F5E5A;}
+#leg{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--txt2);margin-bottom:12px;}
+#det{display:none;background:var(--bg1);border:.5px solid var(--bdr);border-radius:var(--border-radius-lg);padding:14px 16px;margin-top:10px;}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px;}
+.dm{background:var(--bg2);border-radius:var(--rmd);padding:7px 9px;}
+.dm .l{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;}
+.dm .v{font-size:13px;font-weight:500;color:var(--txt1);}
+</style>
+
+<div id="wrap">
+<h2 class="sr-only">CEF universe heatmap — 27 funds as of 06/15/2026, colored by quadrant, sized by Z-score magnitude</h2>
+
+<div id="leg">
+  <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#E1F5EE;border:.5px solid #1D9E75;display:inline-block"></span><span style="color:#0F6E56;font-weight:500">Green</span> Discount + Z narrowing</span>
+  <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#E6F1FB;border:.5px solid #378ADD;display:inline-block"></span><span style="color:#185FA5;font-weight:500">Blue</span> Premium + Z narrowing</span>
+  <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#FAECE7;border:.5px solid #D85A30;display:inline-block"></span><span style="color:#993C1D;font-weight:500">Orange</span> Discount + Z widening</span>
+  <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#F1EFE8;border:.5px solid #888780;display:inline-block"></span><span style="color:#5F5E5A;font-weight:500">Gray</span> Premium + Z widening</span>
+  <span style="display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#888780;display:inline-block"></span>Portfolio holding</span>
+</div>
+
+<div id="ctrl">
+  <span style="font-size:11px;color:var(--txt3)">Sort:</span>
+  <select id="srt">
+    <option value="z1y">Z-score 1Y</option>
+    <option value="z3m">Z-score 3M</option>
+    <option value="dp">D/P</option>
+    <option value="dev">D/P vs avg</option>
+    <option value="yld">Yield</option>
+    <option value="tkr">Ticker A→Z</option>
+  </select>
+  <span style="font-size:11px;color:var(--txt3);margin-left:4px">Filter:</span>
+  <button class="ql al-on" data-q="all">All</button>
+  <button class="ql" data-q="green">Green</button>
+  <button class="ql" data-q="blue">Blue</button>
+  <button class="ql" data-q="orange">Orange</button>
+  <button class="ql" data-q="gray">Gray</button>
+</div>
+
+<div id="grid"></div>
+<div id="det">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <span id="det-tkr" style="font-size:18px;font-weight:500;color:var(--txt1)"></span>
+      <span id="det-q" style="font-size:11px;margin-left:8px;padding:2px 8px;border-radius:var(--rmd)"></span>
+      <span id="det-own" style="font-size:11px;margin-left:6px;color:var(--txt3)"></span>
+    </div>
+    <button onclick="document.getElementById('det').style.display='none'" style="background:none;border:none;cursor:pointer;color:var(--txt2);font-size:18px;padding:0">✕</button>
+  </div>
+  <div class="dg" id="det-grid"></div>
+</div>
+
+<div style="margin-top:12px;font-size:10px;color:var(--txt3);line-height:1.5"><em>For informational purposes only. Not investment advice. Past performance is no guarantee of future results. Always conduct your own due diligence before making investment decisions.</em></div>
+</div>
+
+<script>
+const DATA={
+  AIO:{z3m:0.52,z6m:-0.15,z1y:-0.81,dp:-10.24,avg:-5.63,yld:7.83,nav:30.07,px:27.57},
+  ASGI:{z3m:-1.20,z6m:-1.32,z1y:-0.50,dp:-0.22,avg:1.45,yld:12.24,nav:22.54,px:22.54},
+  BDJ:{z3m:-0.86,z6m:-1.22,z1y:-1.64,dp:-8.15,avg:-5.75,yld:7.94,nav:10.19,px:9.35},
+  BME:{z3m:1.23,z6m:1.43,z1y:1.87,dp:-2.73,avg:-6.30,yld:7.78,nav:42.09,px:40.42},
+  BST:{z3m:-0.19,z6m:-0.90,z1y:-1.22,dp:-10.07,avg:-6.30,yld:6.22,nav:52.04,px:48.21},
+  BUI:{z3m:2.00,z6m:0.07,z1y:-0.13,dp:2.12,avg:2.55,yld:5.75,nav:27.86,px:28.39},
+  CSQ:{z3m:-1.70,z6m:-1.42,z1y:-1.53,dp:-10.98,avg:-7.24,yld:7.20,nav:22.95,px:20.43},
+  DNP:{z3m:0.98,z6m:0.72,z1y:0.61,dp:7.38,avg:5.75,yld:7.28,nav:10.03,px:10.72},
+  EOI:{z3m:-1.33,z6m:-1.79,z1y:-1.81,dp:-7.76,avg:-2.23,yld:8.19,nav:21.03,px:19.60},
+  EOS:{z3m:-0.07,z6m:-0.84,z1y:-1.08,dp:-9.80,avg:-4.86,yld:8.24,nav:24.23,px:22.18},
+  ERH:{z3m:-0.21,z6m:-0.19,z1y:-0.38,dp:-8.44,avg:-7.93,yld:8.90,nav:12.79,px:11.77},
+  ETG:{z3m:-0.06,z6m:-0.93,z1y:-1.58,dp:-10.22,avg:-6.32,yld:6.69,nav:25.57,px:23.19},
+  GDV:{z3m:-1.50,z6m:-1.64,z1y:-1.41,dp:-11.67,avg:-10.72,yld:6.14,nav:32.98,px:29.30},
+  GLU:{z3m:-1.87,z6m:-1.79,z1y:-2.27,dp:-6.09,avg:0.09,yld:6.94,nav:20.36,px:19.01},
+  HTD:{z3m:1.67,z6m:2.38,z1y:1.99,dp:-3.81,avg:-6.40,yld:7.37,nav:26.77,px:25.73},
+  NBXG:{z3m:0.20,z6m:-0.09,z1y:-0.83,dp:-13.66,avg:-12.34,yld:8.66,nav:18.74,px:16.62},
+  NXG:{z3m:-0.02,z6m:-0.65,z1y:-0.92,dp:-4.83,avg:-1.52,yld:12.54,nav:60.43,px:57.40},
+  PCN:{z3m:-1.25,z6m:-1.49,z1y:-1.76,dp:2.10,avg:6.79,yld:11.50,nav:11.45,px:11.74},
+  PDI:{z3m:-2.10,z6m:-2.05,z1y:-1.73,dp:3.03,avg:9.78,yld:16.03,nav:15.82,px:16.51},
+  PDO:{z3m:-0.83,z6m:-1.38,z1y:-1.93,dp:0.71,avg:3.86,yld:11.82,nav:12.76,px:12.99},
+  PDX:{z3m:-0.96,z6m:-0.85,z1y:-1.08,dp:-11.24,avg:-9.19,yld:7.68,nav:23.49,px:20.84},
+  RFI:{z3m:-1.73,z6m:-2.22,z1y:-2.37,dp:-5.86,avg:0.53,yld:8.54,nav:12.01,px:11.24},
+  RLTY:{z3m:-2.25,z6m:-2.25,z1y:-2.14,dp:-9.28,avg:-6.54,yld:8.39,nav:17.45,px:15.74},
+  RNP:{z3m:-2.92,z6m:-2.81,z1y:-1.79,dp:-7.59,avg:-0.33,yld:7.98,nav:22.22,px:20.45},
+  RQI:{z3m:-3.32,z6m:-1.86,z1y:-1.06,dp:-5.67,avg:-3.05,yld:8.42,nav:13.70,px:12.82},
+  UTF:{z3m:1.98,z6m:2.00,z1y:0.16,dp:-3.05,avg:-3.93,yld:7.23,nav:28.29,px:27.38},
+  UTG:{z3m:-0.46,z6m:-0.64,z1y:-0.53,dp:-0.83,avg:-0.26,yld:5.75,nav:42.06,px:41.71}
+};
+
+const OWNED=new Set(['PDI','PCN','BDJ','EOI','BUI','BME','RQI','RNP','RFI','AIO','BST','DNP','UTF','ERH','UTG']);
+
+function qk(z,dp){if(z>=0&&dp<0)return'green';if(z>=0&&dp>=0)return'blue';if(z<0&&dp<0)return'orange';return'gray';}
+function qLabel(k){return{green:'Discount+Z narrowing',blue:'Premium+Z narrowing',orange:'Discount+Z widening',gray:'Premium+Z widening'}[k];}
+function qbg(k){return{green:'#E1F5EE',blue:'#E6F1FB',orange:'#FAECE7',gray:'#F1EFE8'}[k];}
+function qtx(k){return{green:'#0F6E56',blue:'#185FA5',orange:'#993C1D',gray:'#5F5E5A'}[k];}
+function qbd(k){return{green:'#1D9E75',blue:'#378ADD',orange:'#D85A30',gray:'#888780'}[k];}
+
+let sortBy='z1y', filterQ='all';
+
+function getSorted(){
+  const tickers=Object.keys(DATA);
+  const filtered=filterQ==='all'?tickers:tickers.filter(t=>{
+    const f=DATA[t]; return qk(f.z1y,f.dp)===filterQ;
+  });
+  return filtered.sort((a,b)=>{
+    const fa=DATA[a],fb=DATA[b];
+    if(sortBy==='tkr')return a.localeCompare(b);
+    if(sortBy==='dev')return (fa.dp-fa.avg)-(fb.dp-fb.avg);
+    if(sortBy==='z1y')return fa.z1y-fb.z1y;
+    if(sortBy==='z3m')return fa.z3m-fb.z3m;
+    if(sortBy==='dp')return fa.dp-fb.dp;
+    if(sortBy==='yld')return fb.yld-fa.yld;
+    return 0;
+  });
+}
+
+function barWidth(t){
+  const f=DATA[t];
+  const zv=f[sortBy==='tkr'||sortBy==='yld'?'z1y':sortBy==='dev'?'z1y':sortBy];
+  const maxAbs=4;
+  return Math.min(Math.abs(zv)/maxAbs*100,100);
+}
+
+function render(){
+  const tickers=getSorted();
+  const grid=document.getElementById('grid');
+  grid.innerHTML=tickers.map(t=>{
+    const f=DATA[t];
+    const q=qk(f.z1y,f.dp);
+    const dev=(f.dp-f.avg).toFixed(2);
+    const sg=dev>0?'+':'';
+    const isOwned=OWNED.has(t);
+    const bw=barWidth(t);
+    return`<div class="tile ${q}" data-t="${t}" tabindex="0" role="button" aria-label="${t}: Z1Y ${f.z1y}, D/P ${f.dp}%">
+      ${isOwned?'<span class="owned" aria-label="portfolio holding"></span>':''}
+      <div class="tkr">${t}</div>
+      <div class="z">${f.z1y>=0?'+':''}${f.z1y.toFixed(2)}</div>
+      <div class="dp">D/P ${f.dp.toFixed(1)}% <span style="opacity:.7">(${sg}${dev})</span></div>
+      <div class="yld">${f.yld.toFixed(2)}% yield</div>
+      <div class="bar-wrap"><div class="bar" style="width:${bw}%"></div></div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.tile').forEach(el=>{
+    el.onclick=()=>showDetail(el.dataset.t);
+    el.onkeydown=e=>{if(e.key==='Enter')showDetail(el.dataset.t);};
+  });
+}
+
+function showDetail(t){
+  const f=DATA[t];
+  const q=qk(f.z1y,f.dp);
+  const dev=(f.dp-f.avg);
+  const sg=dev>=0?'+':'';
+  document.getElementById('det-tkr').textContent=t;
+  const qel=document.getElementById('det-q');
+  qel.textContent=qLabel(q);
+  qel.style.background=qbg(q);qel.style.color=qtx(q);
+  document.getElementById('det-own').textContent=OWNED.has(t)?'· portfolio holding':'';
+  document.getElementById('det-grid').innerHTML=[
+    {l:'Price',v:`$${f.px.toFixed(2)}`},
+    {l:'NAV',v:`$${f.nav.toFixed(2)}`},
+    {l:'D/P',v:`${f.dp.toFixed(2)}%`},
+    {l:'52wk avg D/P',v:`${f.avg.toFixed(2)}%`},
+    {l:'Deviation',v:`${sg}${dev.toFixed(2)}%`},
+    {l:'Yield',v:`${f.yld.toFixed(2)}%`},
+    {l:'Z 3M',v:f.z3m.toFixed(2)},
+    {l:'Z 6M',v:f.z6m.toFixed(2)},
+    {l:'Z 1Y',v:f.z1y.toFixed(2)},
+  ].map(m=>`<div class="dm"><div class="l">${m.l}</div><div class="v">${m.v}</div></div>`).join('');
+  const det=document.getElementById('det');
+  det.style.display='block';
+  det.style.borderColor=qbd(q);
+}
+
+document.getElementById('srt').onchange=e=>{sortBy=e.target.value;render();};
+
+document.querySelectorAll('.ql').forEach(b=>b.onclick=()=>{
+  filterQ=b.dataset.q;
+  document.querySelectorAll('.ql').forEach(x=>{
+    x.classList.remove('on','al-on','g-on','b-on','o-on','gy-on');
+    x.classList.add('ql');
+  });
+  const cls=filterQ==='all'?'al-on':filterQ==='green'?'g-on':filterQ==='blue'?'b-on':filterQ==='orange'?'o-on':'gy-on';
+  b.classList.add('on',cls);
+  render();
+});
+
+render();
+</script>
